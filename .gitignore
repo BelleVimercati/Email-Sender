@@ -2,4 +2,4 @@
 build/
 dist/
 app.exe
-
+__pycache__/
