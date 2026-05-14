@@ -3,8 +3,15 @@ import win32com.client as win32
 from datetime import datetime
 import os
 
-def processar_planilha():
-    ARQUIVO = "diligenciamento.xlsx"
+def processar_planilha_cobranca():
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+    ARQUIVO = os.path.join(
+        BASE_DIR,
+        "scraping",
+        "diligenciamento_teste.xlsx"
+    )    
+    
     DIAS_COBRANCA = [10, 5, 3, 1]
 
     df = pd.read_excel(ARQUIVO, dtype=str).fillna("")
@@ -81,7 +88,7 @@ def processar_planilha():
 
             email.Attachments.Add(anexo)
 
-        email.Send()
+        email.Display()
 
     for index, row in df.iterrows():
 
